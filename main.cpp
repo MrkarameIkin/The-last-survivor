@@ -1,17 +1,27 @@
 #include <iostream>
 #include <string>
 
-void hit(int& playerHealth, int damage, int& playerEnergy, int energyConsumption)
+bool hit(int& playerHealth, int damage, int& playerEnergy, int energyConsumption)
 {
-    playerHealth -= damage;
-    playerEnergy -= energyConsumption;
+    if(playerEnergy >= energyConsumption)
+    {
+        playerHealth -= damage;
+        playerEnergy -= energyConsumption;
+        return true;
+    }
+    else return false;
 }
 
-void heal(int& playerHealth, int& potoins)
+bool heal(int& playerHealth, int& potions)
 {
-    playerHealth += 30;
-    potoins--;
-    if(playerHealth > 100) playerHealth = 100;
+    if(potions >= 1)
+    {
+        playerHealth += 30;
+        potions--;
+        if(playerHealth > 100) playerHealth = 100;
+        return true;
+    }
+    else return false;
 }
 
 void rest(int& playerEnergy)
@@ -62,18 +72,16 @@ void turn(std::string& thisPlayer, int& thisPlayerHealth, int& anotherPlayerHeal
         }
         else if(choice == '2')
         {
-            if(thisPlayerEnergy >= 20)
+            if(hit(anotherPlayerHealth,25,thisPlayerEnergy,20))
             {
-                hit(anotherPlayerHealth,25,thisPlayerEnergy,20);
                 break;
             }
             else std::cout << "Недостаточно энергии на удар!\n";
         }
         else if(choice == '3')
         {
-            if(thisPlayerPotions >= 1)
+            if(heal(thisPlayerHealth,thisPlayerPotions))
             {
-                heal(thisPlayerHealth,thisPlayerPotions);
                 break;
             }
             else std::cout << "Не хватает зелий!\n";
