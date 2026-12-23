@@ -1,6 +1,25 @@
 #include <iostream>
 #include <string>
 
+void hit(int& playerHealth, int damage, int& playerEnergy, int energyConsumption)
+{
+    playerHealth -= damage;
+    playerEnergy -= energyConsumption;
+}
+
+void heal(int& playerHealth, int& potoins)
+{
+    playerHealth += 30;
+    potoins--;
+    if(playerHealth > 100) playerHealth = 100;
+}
+
+void rest(int& playerEnergy)
+{
+    playerEnergy += 15;
+    if(playerEnergy > 50) playerEnergy = 50;
+}
+
 void outputPlayerStats(std::string playerName, int playerHealth, int playerEnergy, int playerPotions)
 {
     std::cout << "\nХод Игрока " << playerName;
@@ -22,10 +41,47 @@ char chooseAction()
 
         std::getline(std::cin,choice);
 
-        if(choice.size() == 1 && choice >= "1" && choice <= "4")
+        if(choice.size() == 1 && choice[0] >= '1' && choice[0] <= '4') return choice[0];
+        else std::cout << "Неправильный ввод!\n";
+    }
+}
+
+void turn(std::string& thisPlayer, int& thisPlayerHealth, int& anotherPlayerHealth, int& thisPlayerEnergy, int& thisPlayerPotions)
+{
+    char choice;
+
+    while(true)
+    {
+        outputPlayerStats(thisPlayer,thisPlayerHealth,thisPlayerEnergy,thisPlayerPotions);
+        choice = chooseAction();
+
+        if(choice == '1')
         {
-            char output = choice[0];
-            return output;
+            hit(anotherPlayerHealth,10,thisPlayerEnergy,0);
+            break;
+        }
+        else if(choice == '2')
+        {
+            if(thisPlayerEnergy >= 20)
+            {
+                hit(anotherPlayerHealth,25,thisPlayerEnergy,20);
+                break;
+            }
+            else std::cout << "Недостаточно энергии на удар!\n";
+        }
+        else if(choice == '3')
+        {
+            if(thisPlayerPotions >= 1)
+            {
+                heal(thisPlayerHealth,thisPlayerPotions);
+                break;
+            }
+            else std::cout << "Не хватает зелий!\n";
+        }
+        else if(choice == '4')
+        {
+            rest(thisPlayerEnergy);
+            break;
         }
         else std::cout << "Неправильный ввод!\n";
     }
@@ -35,7 +91,6 @@ int main(){
     std::string firstPlayer, secondPlayer;
     int firstPlayerHealth = 100, firstPlayerEnergy = 50, firstPlayerPotions = 3;
     int secondPlayerHealth = 100, secondPlayerEnergy = 50, secondPlayerPotions = 3;
-    char choice;
 
     std::cout << "Введите имя 1 Игрока: ";
     std::getline(std::cin,firstPlayer);
@@ -60,90 +115,8 @@ int main(){
 
     for(bool isFirstPlayerTurn = true;;isFirstPlayerTurn = not isFirstPlayerTurn)
     {
-        if(isFirstPlayerTurn)
-        {
-            while(true)
-            {
-                outputPlayerStats(firstPlayer,firstPlayerHealth,firstPlayerEnergy,firstPlayerPotions);
-                choice = chooseAction();
-
-                if(choice == '1')
-                {
-                    secondPlayerHealth -= 10;
-                    break;
-                }
-                else if(choice == '2')
-                {
-                    if(firstPlayerEnergy >= 20)
-                    {
-                        firstPlayerEnergy -= 20;
-                        secondPlayerHealth -= 25;
-                        break;
-                    }
-                    else std::cout << "Недостаточно энергии на удар!\n";
-                }
-                else if(choice == '3')
-                {
-                    if(firstPlayerPotions >= 1)
-                    {
-                        firstPlayerPotions -= 1;
-                        firstPlayerHealth += 30;
-                        if(firstPlayerHealth > 100) firstPlayerHealth = 100;
-                        break;
-                    }
-                    else std::cout << "Не хватает зелий!\n";
-                }
-                else if(choice == '4')
-                {
-                    firstPlayerEnergy += 15;
-                    if(firstPlayerEnergy > 50) firstPlayerEnergy = 50;
-                    break;
-                }
-                else std::cout << "Неправильный ввод!\n";
-            }
-        }
-        else
-        {
-            while(true)
-            {
-                outputPlayerStats(secondPlayer,secondPlayerHealth,secondPlayerEnergy,secondPlayerPotions);
-                choice = chooseAction();
-                
-                if(choice == '1')
-                {
-                    firstPlayerHealth -= 10;
-                    break;
-                }
-                else if(choice == '2')
-                {
-                    if(secondPlayerEnergy >= 20)
-                    {
-                        secondPlayerEnergy -= 20;
-                        firstPlayerHealth -= 25;
-                        break;
-                    }
-                    else std::cout << "Недостаточно энергии на удар!\n";
-                }
-                else if(choice == '3')
-                {
-                    if(secondPlayerPotions >= 1)
-                    {
-                        secondPlayerPotions -= 1;
-                        secondPlayerHealth += 30;
-                        if(secondPlayerHealth > 100) secondPlayerHealth = 100;
-                        break;
-                    }
-                    else std::cout << "Не хватает зелий!\n";
-                }
-                else if(choice == '4')
-                {
-                    secondPlayerEnergy += 15;
-                    if(secondPlayerEnergy > 50) secondPlayerEnergy = 50;
-                    break;
-                }
-                else std::cout << "Неправильный ввод!\n";
-            }
-        }
+        if(isFirstPlayerTurn) turn(firstPlayer, firstPlayerHealth, secondPlayerHealth, firstPlayerEnergy, firstPlayerPotions);
+        else turn(secondPlayer, secondPlayerHealth, firstPlayerHealth, secondPlayerEnergy, secondPlayerPotions);
 
         if(firstPlayerHealth <= 0)
         {
