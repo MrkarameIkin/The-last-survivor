@@ -3,25 +3,25 @@
 
 bool hit(int& playerHealth, int damage, int& playerEnergy, int energyConsumption)
 {
-    if(playerEnergy >= energyConsumption)
+    if(playerEnergy < energyConsumption) return false;
+    else
     {
         playerHealth -= damage;
         playerEnergy -= energyConsumption;
         return true;
     }
-    else return false;
 }
 
 bool heal(int& playerHealth, int& potions)
 {
-    if(potions >= 1)
+    if(potions <= 0) return false;
+    else
     {
         playerHealth += 30;
         potions--;
         if(playerHealth > 100) playerHealth = 100;
         return true;
     }
-    else return false;
 }
 
 void rest(int& playerEnergy)
