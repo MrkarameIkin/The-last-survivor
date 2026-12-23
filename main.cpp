@@ -36,12 +36,12 @@ void rest(int& playerEnergy)
     if(playerEnergy > 50) playerEnergy = 50;
 }
 
-void outputPlayerStats(std::string playerName, int playerHealth, int playerEnergy, int playerPotions)
+void outputPlayerStats(const Player& player)
 {
-    std::cout << "\nХод Игрока " << playerName;
-    std::cout << " (Здоровье: " << playerHealth << "/100)";
-    std::cout << " (Энергия: " << playerEnergy << "/50)";
-    std::cout << " (Зелья: " << playerPotions << ")\n";
+    std::cout << "\nХод Игрока " << player.name;
+    std::cout << " (Здоровье: " << player.health << "/100)";
+    std::cout << " (Энергия: " << player.energy << "/50)";
+    std::cout << " (Зелья: " << player.potions << ")\n";
 }
 
 char chooseAction()
@@ -68,7 +68,7 @@ void turn(Player& thisPlayer, Player& anotherPlayer)
 
     while(true)
     {
-        outputPlayerStats(thisPlayer.name,thisPlayer.health,thisPlayer.energy,thisPlayer.potions);
+        outputPlayerStats(thisPlayer);
         choice = chooseAction();
 
         if(choice == '1')
