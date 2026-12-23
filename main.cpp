@@ -1,10 +1,41 @@
 #include <iostream>
 #include <string>
 
+void outputPlayerStats(std::string playerName, int playerHealth, int playerEnergy, int playerPotions)
+{
+    std::cout << "\nХод Игрока " << playerName;
+    std::cout << " (Здоровье: " << playerHealth << "/100)";
+    std::cout << " (Энергия: " << playerEnergy << "/50)";
+    std::cout << " (Зелья: " << playerPotions << ")\n";
+}
+
+char chooseAction()
+{
+    std::string choice;
+
+    while(true)
+    {
+        std::cout << "\n1. Обычная атака" << std::endl;
+        std::cout << "2. Сильная атака" << std::endl;
+        std::cout << "3. Выпить зелье" << std::endl;
+        std::cout << "4. Отдохнуть" << std::endl;
+
+        std::cin >> choice;
+
+        if(choice == "1") return '1';
+        else if(choice == "2") return '2';
+        else if(choice == "3") return '3';
+        else if(choice == "4") return '4';
+        else std::cout << "Неправильный ввод!\n";
+    }
+
+    return 0; // на всякий случай
+}
+
 int main(){
     std::string firstPlayer, secondPlayer;
-    int fHealth = 100, firstPlayerEnergy = 50, firstPlayerPotions = 3;
-    int sHealth = 100, secondPlayerEnergy = 50, secondPlayerPotions = 3;
+    int firstPlayerHealth = 100, firstPlayerEnergy = 50, firstPlayerPotions = 3;
+    int secondPlayerHealth = 100, secondPlayerEnergy = 50, secondPlayerPotions = 3;
     char choice;
 
     std::cout << "Введите имя 1 Игрока: ";
@@ -16,12 +47,12 @@ int main(){
     std::cout << "\n========== АРЕНА ==========\n";
 
     std::cout << std::endl << firstPlayer << std::endl;
-    std::cout << "Здоровье: " << fHealth << std::endl;
+    std::cout << "Здоровье: " << firstPlayerHealth << std::endl;
     std::cout << "Энергия: " << firstPlayerEnergy << std::endl;
     std::cout << "Зелья: " << firstPlayerPotions << std::endl;
 
     std::cout << std::endl << secondPlayer << std::endl;
-    std::cout << "Здоровье: " << sHealth << std::endl;
+    std::cout << "Здоровье: " << secondPlayerHealth << std::endl;
     std::cout << "Энергия: " << secondPlayerEnergy << std::endl;
     std::cout << "Зелья: " << secondPlayerPotions << std::endl;
 
@@ -32,23 +63,14 @@ int main(){
     {
         if(isFirstPlayerTurn)
         {
-            std::cout << "\nХод Игрока " << firstPlayer;
-            std::cout << " (Здоровье: " << fHealth << "/100)";
-            std::cout << " (Энергия: " << firstPlayerEnergy << "/50)";
-            std::cout << " (Зелья: " << firstPlayerPotions << ")\n";
-
-            std::cout << "\n1. Обычная атака" << std::endl;
-            std::cout << "2. Сильная атака" << std::endl;
-            std::cout << "3. Выпить зелье" << std::endl;
-            std::cout << "4. Отдохнуть" << std::endl;
-
             while(true)
             {
-                std::cin >> choice;
+                outputPlayerStats(firstPlayer,firstPlayerHealth,firstPlayerEnergy,firstPlayerPotions);
+                choice = chooseAction();
 
                 if(choice == '1')
                 {
-                    sHealth -= 10;
+                    secondPlayerHealth -= 10;
                     break;
                 }
                 else if(choice == '2')
@@ -56,7 +78,7 @@ int main(){
                     if(firstPlayerEnergy >= 20)
                     {
                         firstPlayerEnergy -= 20;
-                        sHealth -= 25;
+                        secondPlayerHealth -= 25;
                         break;
                     }
                     else std::cout << "Недостаточно энергии на удар!\n";
@@ -66,8 +88,8 @@ int main(){
                     if(firstPlayerPotions >= 1)
                     {
                         firstPlayerPotions -= 1;
-                        fHealth += 30;
-                        if(fHealth > 100) fHealth = 100;
+                        firstPlayerHealth += 30;
+                        if(firstPlayerHealth > 100) firstPlayerHealth = 100;
                         break;
                     }
                     else std::cout << "Не хватает зелий!\n";
@@ -83,23 +105,14 @@ int main(){
         }
         else
         {
-            std::cout << "\nХод Игрока " << secondPlayer;
-            std::cout << " (Здоровье: " << sHealth << "/100)";
-            std::cout << " (Энергия: " << secondPlayerEnergy << "/50)";
-            std::cout << " (Зелья: " << secondPlayerPotions << ")\n";
-
-            std::cout << "\n1. Обычная атака" << std::endl;
-            std::cout << "2. Сильная атака" << std::endl;
-            std::cout << "3. Выпить зелье" << std::endl;
-            std::cout << "4. Отдохнуть" << std::endl;
-
-            for(;;)
+            while(true)
             {
-                std::cin >> choice;
-
+                outputPlayerStats(secondPlayer,secondPlayerHealth,secondPlayerEnergy,secondPlayerPotions);
+                choice = chooseAction();
+                
                 if(choice == '1')
                 {
-                    fHealth -= 10;
+                    firstPlayerHealth -= 10;
                     break;
                 }
                 else if(choice == '2')
@@ -107,7 +120,7 @@ int main(){
                     if(secondPlayerEnergy >= 20)
                     {
                         secondPlayerEnergy -= 20;
-                        fHealth -= 25;
+                        firstPlayerHealth -= 25;
                         break;
                     }
                     else std::cout << "Недостаточно энергии на удар!\n";
@@ -117,8 +130,8 @@ int main(){
                     if(secondPlayerPotions >= 1)
                     {
                         secondPlayerPotions -= 1;
-                        sHealth += 30;
-                        if(sHealth > 100) sHealth = 100;
+                        secondPlayerHealth += 30;
+                        if(secondPlayerHealth > 100) secondPlayerHealth = 100;
                         break;
                     }
                     else std::cout << "Не хватает зелий!\n";
@@ -132,12 +145,13 @@ int main(){
                 else std::cout << "Неправильный ввод!\n";
             }
         }
-        if(fHealth <= 0)
+
+        if(firstPlayerHealth <= 0)
         {
             std::cout << "\nИгрок " << secondPlayer << " Побеждает!\n";
             break;
         }
-        else if(sHealth <= 0)
+        else if(secondPlayerHealth <= 0)
         {
             std::cout << "\nИгрок " << firstPlayer << " Побеждает!\n";
             break;
