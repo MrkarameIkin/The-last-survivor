@@ -22,10 +22,11 @@ char chooseAction()
 
         std::getline(std::cin,choice);
 
-        if(choice == "1") return '1';
-        else if(choice == "2") return '2';
-        else if(choice == "3") return '3';
-        else if(choice == "4") return '4';
+        if(choice.size() == 1 && choice >= "1" && choice <= "4")
+        {
+            char output = choice[0];
+            return output;
+        }
         else std::cout << "Неправильный ввод!\n";
     }
 }
