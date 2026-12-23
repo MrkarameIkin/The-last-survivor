@@ -20,7 +20,7 @@ char chooseAction()
         std::cout << "3. Выпить зелье" << std::endl;
         std::cout << "4. Отдохнуть" << std::endl;
 
-        std::cin >> choice;
+        std::getline(std::cin,choice);
 
         if(choice == "1") return '1';
         else if(choice == "2") return '2';
@@ -28,8 +28,6 @@ char chooseAction()
         else if(choice == "4") return '4';
         else std::cout << "Неправильный ввод!\n";
     }
-
-    return 0; // на всякий случай
 }
 
 int main(){
@@ -39,10 +37,10 @@ int main(){
     char choice;
 
     std::cout << "Введите имя 1 Игрока: ";
-    std::cin >> firstPlayer;
+    std::getline(std::cin,firstPlayer);
 
     std::cout << "Введите имя 2 Игрока: ";
-    std::cin >> secondPlayer;
+    std::getline(std::cin,secondPlayer);
 
     std::cout << "\n========== АРЕНА ==========\n";
 
